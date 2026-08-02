@@ -42,3 +42,5 @@ tileSources: "https://georgetr1.github.io/BSMapData2025/out.dzi"
 5. Commit the changes and wait for GitHub Pages to finish the new deployment
 6. Verify that the new map is working on the page
 7. Either delete the old files for the old map, or in the future, delete the entire repository (in future years when it's seperate)
+
+*No generative AI was used in any part of the creation of this software.*
