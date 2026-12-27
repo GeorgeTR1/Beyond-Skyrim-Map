@@ -51,6 +51,19 @@
           viewer.addControl(sel, {anchor:OpenSeadragon.ControlAnchor.TOP_LEFT});
           sel.style.padding = "4px";
           sel.parentElement.style.display = "block";
+          
+          document.addEventListener("keydown", function(e) {
+            switch (e.key) {
+              case "1":
+                viewer.world.setItemIndex(layerLast, top);
+                sel.value = "last";
+                break;
+              case "2":
+                viewer.world.setItemIndex(layerThis, top);
+                sel.value = "this";
+                break;
+            }
+          });
         }
       });
     </script>
