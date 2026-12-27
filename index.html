@@ -7,45 +7,52 @@
     <title>Tamriel</title>
   </head>
   <body style="margin:0px">
-    <div id="seadragon-viewer" style="width:100vw; height:100vh; background-color: #555"></div>
+    <div id="seadragon-viewer" style="width:100vw; height:100vh"></div>
     <select id="sel" style="display:none; margin-left:10px">
-      <option>2025</option>
-      <option>2026</option>
+      <option value="last">2025</option>
+      <option value="this">2026</option>
     </select>
     <script src="https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/openseadragon.min.js"></script>
     <!-- <script src="https://georgetr1.github.io/View-Counter/counter.js"></script> -->
     <script>
+      var sources = ["https://georgetr1.github.io/BSMapData2025/out.dzi", 
+        "https://georgetr1.github.io/BSMapData2026/out.dzi"];
+      
       var viewer = OpenSeadragon({
         id: "seadragon-viewer",
         prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/images/",
-        tileSources: ["https://georgetr1.github.io/BSMapData2026/out.dzi", 
-          "https://georgetr1.github.io/BSMapData2025/out.dzi"],
+        tileSources: sources,
         subPixelRoundingForTransparency: OpenSeadragon.SUBPIXEL_ROUNDING_OCCURRENCES.ALWAYS,
-        animationTime: 0,
-        sequenceMode: true,
-        preserveViewport: true,
-        showSequenceControl: false
+        animationTime: 0
       });
       viewer.viewport.zoomSpring.animationTime = 0.2;
       
-      var sel = document.getElementById("sel");
-      // set selection to last option
-      sel.selectedIndex = sel.length - 1;
-      
-      sel.addEventListener("change", function(e) {
-        switch (e.target.value) {
-          case "2026":
-            viewer.goToPage(0);
-            break;
-          case "2025":
-            viewer.goToPage(1);
-            break;
+      viewer.addHandler("open", function() {
+        if (viewer.world.getItemCount() === sources.length) {
+          var layerLast = viewer.world.getItemAt(0);
+          var layerThis = viewer.world.getItemAt(1);
+          var top = sources.length - 1;
+          
+          var sel = document.getElementById("sel");
+          // set selection to last option
+          sel.selectedIndex = sel.length - 1;
+          
+          sel.addEventListener("change", function(e) {
+            switch (e.target.value) {
+              case "this":
+                viewer.world.setItemIndex(layerThis, top);
+                break;
+              case "last":
+                viewer.world.setItemIndex(layerLast, top);
+                break;
+            }
+          });
+          
+          viewer.addControl(sel, {anchor:OpenSeadragon.ControlAnchor.TOP_LEFT});
+          sel.style.padding = "4px";
+          sel.parentElement.style.display = "block";
         }
       });
-      
-      viewer.addControl(sel, {anchor:OpenSeadragon.ControlAnchor.TOP_LEFT});
-      sel.style.padding = "4px";
-      sel.parentElement.style.display = "block";
     </script>
   </body>
 </html>
