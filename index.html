@@ -12,12 +12,12 @@
       <option>2025</option>
       <option>2026</option>
     </select>
-    <script src="https://openseadragon.github.io/openseadragon/openseadragon.min.js"></script>
-    <script src="https://georgetr1.github.io/View-Counter/counter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/openseadragon.min.js"></script>
+    <!-- <script src="https://georgetr1.github.io/View-Counter/counter.js"></script> -->
     <script>
       var viewer = OpenSeadragon({
         id: "seadragon-viewer",
-        prefixUrl: "https://openseadragon.github.io/openseadragon/images/",
+        prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/images/",
         tileSources: ["https://georgetr1.github.io/BSMapData2026/out.dzi", 
           "https://georgetr1.github.io/BSMapData2025/out.dzi"],
         subPixelRoundingForTransparency: OpenSeadragon.SUBPIXEL_ROUNDING_OCCURRENCES.ALWAYS,
