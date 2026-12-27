@@ -12,7 +12,7 @@
       <option value="last">2025</option>
       <option value="this">2026</option>
     </select>
-    <script src="https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/openseadragon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/openseadragon@6/build/openseadragon/openseadragon.min.js"></script>
     <script src="https://georgetr1.github.io/View-Counter/counter.js"></script>
     <script>
       var sources = ["https://georgetr1.github.io/BSMapData2025/out.dzi", 
@@ -20,7 +20,7 @@
       
       var viewer = OpenSeadragon({
         id: "seadragon-viewer",
-        prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon/build/openseadragon/images/",
+        prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@6/build/openseadragon/images/",
         tileSources: sources,
         subPixelRoundingForTransparency: OpenSeadragon.SUBPIXEL_ROUNDING_OCCURRENCES.ALWAYS,
         animationTime: 0
