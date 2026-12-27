@@ -1,24 +1,51 @@
 <!DOCTYPE html>
-<html>
-<head>
-   <meta charset="utf-8">
-   <meta name="viewport" content="width=device-width">
-   <meta name="view-counter-id" content="Beyond Skyrim Tamriel Map 2025">
-   <title>Tamriel</title>
-</head>
-<body style="margin:0px">
-   <div id="seadragon-viewer" style="width:100vw; height:100vh"></div>
-   <script src="https://openseadragon.github.io/openseadragon/openseadragon.min.js"></script>
-   <script src="https://georgetr1.github.io/View-Counter/counter.js"></script>
-   <script>
-   var viewer = OpenSeadragon({
-      id: "seadragon-viewer",
-      prefixUrl: "https://openseadragon.github.io/openseadragon/images/",
-      tileSources: "https://georgetr1.github.io/BSMapData2025/out.dzi",
-      subPixelRoundingForTransparency: OpenSeadragon.SUBPIXEL_ROUNDING_OCCURRENCES.ALWAYS,
-      animationTime: 0
-   });
-   viewer.viewport.zoomSpring.animationTime = 0.2;
-   </script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="view-counter-id" content="Beyond Skyrim Tamriel Map 2026">
+    <title>Tamriel</title>
+  </head>
+  <body style="margin:0px">
+    <div id="seadragon-viewer" style="width:100vw; height:100vh; background-color: #555"></div>
+    <select id="sel" style="display:none; margin-left:10px">
+      <option>2025</option>
+      <option>2026</option>
+    </select>
+    <script src="https://openseadragon.github.io/openseadragon/openseadragon.min.js"></script>
+    <script src="https://georgetr1.github.io/View-Counter/counter.js"></script>
+    <script>
+      var viewer = OpenSeadragon({
+        id: "seadragon-viewer",
+        prefixUrl: "https://openseadragon.github.io/openseadragon/images/",
+        tileSources: ["https://georgetr1.github.io/BSMapData2026/out.dzi", 
+          "https://georgetr1.github.io/BSMapData2025/out.dzi"],
+        subPixelRoundingForTransparency: OpenSeadragon.SUBPIXEL_ROUNDING_OCCURRENCES.ALWAYS,
+        animationTime: 0,
+        sequenceMode: true,
+        preserveViewport: true,
+        showSequenceControl: false
+      });
+      viewer.viewport.zoomSpring.animationTime = 0.2;
+      
+      var sel = document.getElementById("sel");
+      // set selection to last option
+      sel.selectedIndex = sel.length - 1;
+      
+      sel.addEventListener("change", function(e) {
+        switch (e.target.value) {
+          case "2026":
+            viewer.goToPage(0);
+            break;
+          case "2025":
+            viewer.goToPage(1);
+            break;
+        }
+      });
+      
+      viewer.addControl(sel, {anchor:OpenSeadragon.ControlAnchor.TOP_LEFT});
+      sel.style.padding = "4px";
+      sel.parentElement.style.display = "block";
+    </script>
+  </body>
 </html>
